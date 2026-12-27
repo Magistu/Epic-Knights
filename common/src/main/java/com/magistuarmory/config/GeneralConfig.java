@@ -34,6 +34,11 @@ public final class GeneralConfig implements ConfigData
     @Comment("If true, you can't block with the weapons from the mod. It's recommended to set to true to avoid conflicts with some combat mods. Default value is false.")
     public boolean disableWeaponBlocking;
     
+    public enum ChainPhysics { OFF, RIGID, FULL }
+
+    @Comment("Client flail physics. OFF = static, RIGID = swing as one piece, FULL = articulated chains.")
+    public ChainPhysics chainPhysics = ChainPhysics.FULL;
+
     public GeneralConfig() {
         this.equipMonsters = true;
         this.equipMonstersOnlyIfHard = true;

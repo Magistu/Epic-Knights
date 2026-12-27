@@ -851,5 +851,6 @@
   "magistuarmory.gilding_template.ingredients": "Golden and silver ingots",
   "magistuarmory.gilding_template.upgrade_description": "",
   "magistuarmory.gilding_template.base_slot_description": "",
+  "text.autoconfig.epicknights.option.general.chainPhysics": "Chain physics",
   "magistuarmory.gilding_template.additions_slot_description": ""
 }

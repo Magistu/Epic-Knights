@@ -16,6 +16,9 @@
   },
   "environment": "*",
   "entrypoints": {
+    "client": [
+      "com.magistuarmory.fabric.FlailModels"
+    ],
     "main": [
       "com.magistuarmory.fabric.EpicKnightsFabric"
     ],

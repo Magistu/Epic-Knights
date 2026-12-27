@@ -613,5 +613,6 @@
   "magistuarmory.gilding_template.ingredients": "Gold oder Silberbarren",
   "magistuarmory.gilding_template.upgrade_description": "",
   "magistuarmory.gilding_template.base_slot_description": "",
+  "text.autoconfig.epicknights.option.general.chainPhysics": "Kettenphysik",
   "magistuarmory.gilding_template.additions_slot_description": ""
 }

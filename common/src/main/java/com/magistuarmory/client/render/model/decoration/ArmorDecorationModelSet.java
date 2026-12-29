@@ -24,7 +24,10 @@ public class ArmorDecorationModelSet<T extends LivingEntity>
         for (Supplier<? extends ArmorDecoration> supplier : decorations)
         {
             ModelLayerLocation location = supplier.get().createModelLocation();
-            this.map.putIfAbsent(location, new ArmorDecorationModel<>(context.bakeLayer(location)));
+            ArmorDecorationModel<T> model = new ArmorDecorationModel<>(context.bakeLayer(location));
+            if (supplier.get().getArmorType() == net.minecraft.world.item.ArmorItem.Type.BOOTS)
+                model.parts = new net.minecraft.client.model.geom.ModelPart[] { model.rightLeg, model.leftLeg };
+            this.map.putIfAbsent(location, model);
         }
     }
 

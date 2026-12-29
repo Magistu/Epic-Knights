@@ -38,6 +38,21 @@ import static com.magistuarmory.item.ArmorDecorationItem.getDecorationTags;
 @Environment(EnvType.CLIENT)
 public class ArmorDecorationLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> implements ArmorPatternLayer
 {
+   @FunctionalInterface
+   public interface DecorationRenderer
+   {
+      // Return true to replace the default texture passes for this decoration.
+      boolean render(PoseStack pose, MultiBufferSource buffer, int light, ItemStack armor,
+                     ArmorDecorationItem.DecorationInfo info, ModelPart[] parts);
+   }
+
+   private static final java.util.Map<String, DecorationRenderer> RENDERERS = new java.util.HashMap<>();
+
+   public static void registerRenderer(String namespace, DecorationRenderer renderer)
+   {
+      RENDERERS.put(namespace, renderer);
+   }
+
    private static final String ARMOR_DIR_PREFIX = "textures/models/armor/";
    private final ArmorDecorationModel<T> coatModel;
    private final String coatDirPrefix;
@@ -91,6 +106,9 @@ public class ArmorDecorationLayer<T extends LivingEntity, M extends HumanoidMode
                if (model != null)
                {
                   this.getParentModel().copyPropertiesTo(model);
+                  DecorationRenderer renderer = RENDERERS.get(location.getNamespace());
+                  if (renderer != null && renderer.render(pose, buffer, p, itemstack, info, model.parts()))
+                     continue;
                   if (info.dyeable())
                   {
                      int j = info.color();

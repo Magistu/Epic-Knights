@@ -152,7 +152,7 @@ public class DecorationRemoveRecipe extends CustomRecipe
                 int color = tag.getInt("color");
                 ArmorDecoration decoration = (ArmorDecoration) BuiltInRegistries.ITEM.get(new ResourceLocation(name + "_decoration"));
                 ItemStack decorationstack = new ItemStack(decoration);
-                if (decoration instanceof DyeableArmorDecorationItem dyeabedecoration)
+                if (tag.contains("color") && decoration instanceof net.minecraft.world.item.DyeableLeatherItem dyeabedecoration)
                     dyeabedecoration.setColor(decorationstack, color);
 
                 listtag.remove(listtag.size() - 1);
